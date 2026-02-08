@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Codex App Builder Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid"></div>
+  </div>
+
+  <header class="hero">
+    <div class="pill">Interactive Training • Web Apps First • Capstone Build</div>
+    <h1>Codex App Builder Academy</h1>
+    <p class="lede">A guided, non-technical path to building and deploying real apps with Codex. Start with a web app, learn the full workflow, and finish with a live Gratitude Journal.</p>
+    <div class="hero-actions">
+      <button id="startBtn" class="primary">Start the course</button>
+      <button id="resumeBtn" class="ghost">Resume where I left off</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Choose Your Stack</h2>
+        <span class="tag">You can change later</span>
+      </div>
+      <p class="helper">Click a stack to see why you might pick it. We’ll guide you with exact steps and copy‑paste prompts.</p>
+      <div class="stack-grid" id="stackGrid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Your Learning Path</h2>
+        <span class="tag">7 modules • 1 capstone</span>
+      </div>
+      <p class="helper">Each lesson has a “Show me how” button. It opens a step‑by‑step guide with exactly where to click and what to copy.</p>
+      <div id="moduleList" class="module-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Plan → Build → Verify → Deploy</h2>
+        <span class="tag">Your reusable checklist</span>
+      </div>
+      <p class="helper">Use this on every feature. It keeps the process clear and prevents getting stuck.</p>
+      <div id="workflowChecklist" class="workflow"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Ask Codex (Interactive)</h2>
+        <span class="tag">Prompt builder</span>
+      </div>
+      <p class="helper">Describe what you want, then generate a ready‑to‑copy prompt for Codex. This keeps you moving without needing to know the right wording.</p>
+      <div class="ask-grid">
+        <div class="field">
+          <label for="askGoal">Goal</label>
+          <input id="askGoal" type="text" placeholder="Example: add login with email + magic link" />
+        </div>
+        <div class="field">
+          <label for="askContext">Context</label>
+          <textarea id="askContext" rows="5" placeholder="Example: I'm using Next.js + Supabase. I don't want to edit code unless needed."></textarea>
+        </div>
+        <div class="field">
+          <label for="askConstraints">Constraints</label>
+          <textarea id="askConstraints" rows="5" placeholder="Example: prioritize privacy, keep a simple UI, store data in Supabase"></textarea>
+        </div>
+      </div>
+      <div class="ask-actions">
+        <button id="generatePrompt" class="primary">Generate Prompt</button>
+        <button id="copyPrompt" class="ghost">Copy Prompt</button>
+      </div>
+      <pre id="promptOutput" class="prompt-box">Your prompt will appear here.</pre>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Capstone: Gratitude Journal</h2>
+        <span class="tag">Real app with deployment</span>
+      </div>
+      <div id="capstone" class="capstone"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Safety, Privacy, Resiliency</h2>
+        <span class="tag">Checklist</span>
+      </div>
+      <div id="safetyChecklist" class="checklist"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Deployment Runbook</h2>
+        <span class="tag">Vercel + GitHub</span>
+      </div>
+      <div id="deployRunbook" class="runbook"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>Progress:</strong> <span id="progressLabel">0% complete</span>
+    </div>
+    <div class="footer-actions">
+      <button id="saveBtn" class="ghost">Save progress</button>
+      <button id="resetBtn" class="ghost">Reset</button>
+    </div>
+  </footer>
+
+  <div id="lessonModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="modalModule" class="tag"></div>
+          <h3 id="modalTitle">Lesson</h3>
+        </div>
+        <button id="closeModal" class="ghost">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>Why this matters</h4>
+          <p id="modalWhy"></p>
+        </div>
+        <div class="modal-section">
+          <h4>Where to do it</h4>
+          <ul id="modalWhere"></ul>
+        </div>
+        <div class="modal-section">
+          <h4>Do this now (step‑by‑step)</h4>
+          <ol id="modalSteps"></ol>
+        </div>
+        <div class="modal-section">
+          <h4>Codex prompt (copy/paste)</h4>
+          <pre id="modalPrompt" class="prompt-box"></pre>
+          <button id="copyLessonPrompt" class="ghost">Copy this prompt</button>
+        </div>
+        <div class="modal-section">
+          <h4>Done checklist</h4>
+          <div id="modalChecklist" class="checklist"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="markDone" class="primary">Mark lesson complete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
